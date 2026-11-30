@@ -1,11 +1,10 @@
 Title: 14 -> 11
-Date: 2026-11-30 18:19 +0900
+Date: 2026-11-30 18:18 +0800
 Category: Tech
 Tags: Airflow, Open Source
 Slug: airflow-contributor-rank-14-to-11
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 最近整理檔案的時候發現之前截了這張圖
 
