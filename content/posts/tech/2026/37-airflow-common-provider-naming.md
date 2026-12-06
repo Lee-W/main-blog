@@ -1,11 +1,10 @@
 Title: Airflow 整合套件那幾個 Common 的，真的這麼 Common 嗎？
-Date: 2026-12-03 00:00 +0800
+Date: 2026-12-07 00:08 +0800
 Category: Tech
 Tags: Airflow, Airflow 開發生情報
 Slug: airflow-common-provider-naming
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 前一段時間才把 Provider 這個詞翻譯成整合套件，連我自己都還沒習慣
 
