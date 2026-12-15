@@ -1,11 +1,10 @@
 Title: 牛奶？乳飲料？
-Date: 2026-12-07 09:52 +0800
+Date: 2026-12-15 08:35 +0800
 Category: Random Thoughts
 Tags: Japan, TIL
 Slug: til-japanese-milk-carton-notch
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 上次跟著野活部遠征的時候，學到了一個讓我大受震撼的小技巧 🤯
 
