@@ -220,6 +220,31 @@ PLUGINS.extend(LOCAL_PLUGINS)
 # pelican-tabular settings
 TABULAR_COUNT_TEMPLATE = ""  # suppress the row-count line under tables
 TABULAR_GROUP_COUNT_TEMPLATE = ""  # suppress per-group counts in group headers
+# Blogroll cards (content/data/blogroll.yaml): translated note/name, group titles
+# and copy-button text. Sub-sites (en, ja) inherit these from the main settings.
+TABULAR_TRANSLATIONS = {"fields": ["name", "note"], "source_lang": "zh-TW"}
+TABULAR_FIELD_LABELS = {
+    "feed": {"zh-TW": "複製 RSS", "en": "Copy RSS", "ja": "RSS をコピー"},
+}
+TABULAR_GROUP_LABELS = {
+    "group": {
+        "community": {
+            "zh-TW": "社群夥伴",
+            "en": "Community",
+            "ja": "コミュニティの仲間",
+        },
+        "blogblog": {
+            "zh-TW": "BlogBlog 宇宙",
+            "en": "BlogBlog Universe",
+            "ja": "BlogBlog ユニバース",
+        },
+        "news": {
+            "zh-TW": "新聞媒體",
+            "en": "News & Media",
+            "ja": "ニュースメディア",
+        },
+    },
+}
 
 # Text translations for place lists and map popups. Geographic group keys
 # remain canonical until group-value labels are supported by the plugins.
