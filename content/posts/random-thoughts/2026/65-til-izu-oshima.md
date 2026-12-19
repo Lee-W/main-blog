@@ -1,11 +1,10 @@
 Title: 那伊豆大島呢？
-Date: 2026-12-20 07:36 +0800
+Date: 2026-12-20 07:51 +0800
 Category: Random Thoughts
 Tags: Japan, TIL
 Slug: til-izu-oshima
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 之前跟著台灣野活部去了**靜岡縣**東南部的**伊豆半島**
 去了大室山，還買了很好喝的日本酒「池池」
