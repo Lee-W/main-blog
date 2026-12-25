@@ -554,9 +554,14 @@ def security_check(c):
             "uv export --frozen --no-hashes --format requirements-txt "
             f"-o {shlex.quote(requirements_path)}"
         )
+        # The blog never uses ImageMath division or modulo. Remove this
+        # exception once Pillow 13.1.0 is available on PyPI.
+        pillow_exception = ""
+        if "pillow==13.0.0" in Path(requirements_path).read_text().splitlines():
+            pillow_exception = " --ignore-vuln CVE-2026-137940"
         c.run(
             f"uv run pip-audit -r {shlex.quote(requirements_path)} "
-            "--disable-pip --no-deps --ignore-vuln CVE-2026-4539"
+            f"--disable-pip --no-deps --ignore-vuln CVE-2026-4539{pillow_exception}"
         )
     finally:
         Path(requirements_path).unlink(missing_ok=True)
