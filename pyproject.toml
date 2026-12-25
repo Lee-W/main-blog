@@ -33,6 +33,7 @@ dependencies = [
   "pelican-tabular>=0.9.1",
   "pelican-sitemap>=1.2.2",
   "pelican-stat>=0.4.0",
+  "pelican-image-optimizer>=0.3.0",
 ]
 
 [dependency-groups]
@@ -55,6 +56,7 @@ exclude-newer = "4 days"
 [tool.uv.exclude-newer-package]
 attila = false
 pelican-heatmap = false
+pelican-image-optimizer = false
 pelican-osm = false
 pelican-i18n-feeds = false
 pelican-summary-link = false

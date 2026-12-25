@@ -206,6 +206,7 @@ PLUGINS = [
     "pelican.plugins.tabular",
     "pelican.themes.attila.readtime",
     "pelican.plugins.stat",
+    "image_optimizer",
 ]
 PAGEFIND_ENABLED = True
 SUMMARY_LINK_FORMAT = ""
@@ -213,10 +214,15 @@ SUMMARY_LINK_FORMAT = ""
 # Local plugins
 LOCAL_PLUGINS = [
     "random_article_subsites",
-    "image_markup",
 ]
 PLUGIN_PATHS = ["plugins"]
 PLUGINS.extend(LOCAL_PLUGINS)
+
+IMAGE_OPTIMIZER = {
+    "selector": ".post-content img",
+    "sizes": "(max-width: 868px) calc(100vw - 48px), 820px",
+}
+
 # pelican-tabular settings
 TABULAR_COUNT_TEMPLATE = ""  # suppress the row-count line under tables
 TABULAR_GROUP_COUNT_TEMPLATE = ""  # suppress per-group counts in group headers
