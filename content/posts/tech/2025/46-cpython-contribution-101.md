@@ -27,6 +27,9 @@ PyCon Taiwan 這邊也有人會帶初次接觸的人，快速設定好環境
 而這次那個人就是我
 
 ![chi](/images/post-images/2025-cpython-contribution-101/chi.jpg)
+/// caption
+© 魚豊・小学館｜出自 [地。—關於地球的運動—(05)](https://www.kobo.com/tw/zh/ebook/tJ9FS_RJ9j6nqe1sdD1Mag)
+///
 
 這篇文章就是明天衝刺開發要用的筆記
 ~~雖然我平常自己帶 Airflow 都沒這麼認真~~
@@ -48,6 +51,9 @@ PyCon Taiwan 這邊也有人會帶初次接觸的人，快速設定好環境
 如果是 Linux，反正都用 Linux 了，這些小問題一定解得動
 但如果是 Windows，我只能
 ![oshiyawaseni](/images/meme/mygo-oshiyawaseni.jpg)
+/// caption
+© BanG Dream! Project｜出自 [BanG Dream! It's MyGO!!!!! [13]](https://ani.gamer.com.tw/animeVideo.php?sn=34714)
+///
 （或者請你參考 [Python Developer’s Guide] ）
 
 1. 先將 Git 設定好（macOS 應該是預設就有吧 🤔）
