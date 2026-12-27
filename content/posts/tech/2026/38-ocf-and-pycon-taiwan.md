@@ -1,11 +1,10 @@
 Title: 不必獨自面對相同的困難：OCF 與 PyCon Taiwan
-Date: 2026-12-21 10:22 +0800
+Date: 2026-12-27 21:16 +0800
 Category: Tech
 Tags: Open Source, PyCon TW, Python
 Slug: ocf-and-pycon-taiwan
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 今年不少研討會都遇到贊助不好找、志工不好招募、參與人數不如預期的問題
 也讓我開始想，有沒有什麼事情是大家可以一起做的？
