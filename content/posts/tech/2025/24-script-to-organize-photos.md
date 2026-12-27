@@ -44,12 +44,13 @@ G7 拍的照片會分為 jpg 跟 rw2 檔
 
 ```text
 .
-├── 0101
-│   ├── JPG
-│   └── RW2
-└── 0102
-    ├── JPG
-    └── RW2
+└── 2025
+    ├── 0101
+    │   ├── JPG
+    │   └── RW2
+    └── 0102
+        ├── JPG
+        └── RW2
 ```
 
 ## 腳本設計
@@ -84,73 +85,118 @@ G7 拍的照片會分為 jpg 跟 rw2 檔
 
 還好後來還是有找到適合的函式庫 [ExifRead](https://pypi.org/project/ExifRead/)
 
+後來整理伊豆的照片時，腳本跑到一半就噴了個 `KeyError`
+嗯...有 Exif 的照片，也不一定有 `DateTimeOriginal` 啊...
+
+那剩下的照片跟影片怎麼辦？
+翻了一下才發現，有兩張 HEIC 把時間記在 XMP 的 `CreateDate`
+至於 iPhone 拍的 MOV，則可以從 QuickTime 的 `Keys:CreationDate` 讀到當地時間
+我想照旅行當天的日期分類，所以就直接取拍攝地的年月日
+
+這次多用了 [ExifTool](https://exiftool.org/) 來讀這些欄位
+如果都讀不到，就先把檔案留在原地
+畢竟好幾張照片的檔案修改日期，都是我把照片下載回來的那天...
+
+ExifTool 要另外安裝，在 macOS 上可以用 Homebrew
+
+```sh
+brew install exiftool
+```
+
 ```python
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.13"
-# dependencies = [
-#     "ExifRead",
-#     "tqdm"
-# ]
+# dependencies = ["ExifRead", "tqdm"]
 # ///
 
-import glob
 import shutil
-from collections import defaultdict
+import subprocess
 from datetime import datetime
 from pathlib import Path
 
 import exifread
 from tqdm import tqdm
 
+EXIFTOOL = shutil.which("exiftool")
 
-def build_directory_mapping(root: str = ".") -> dict[str, list[str]]:
-    directory_mapping: dict[str, list[str]] = defaultdict(list)
-    pbar = tqdm(
-        glob.glob("**/*", root_dir=root, recursive=True),
-        desc="Building directory mapping",
-    )
-    for filename in pbar:
-        file_path = Path(filename)
-        if not file_path.is_file():
-            continue
 
-        with open(filename, "rb") as file_handle:
-            exif = exifread.process_file(file_handle, details=False, extract_thumbnail=False, strict=True)
-            if exif:
-                datetime_str = exif["EXIF DateTimeOriginal"].values
-                created_time = datetime.strptime(datetime_str, "%Y:%m:%d %H:%M:%S")
+def parse_time(value: str) -> datetime | None:
+    try:
+        return datetime.strptime(value[:19], "%Y:%m:%d %H:%M:%S")
+    except ValueError:
+        return None
 
-                created_year: str = str(created_time.year)
-                created_date: str = created_time.strftime("%m%d")
-                file_ext: str = file_path.suffix
 
-                directory_name = f"{created_time.year}/{created_date}/{file_path.suffix[1:]}"
-                directory_mapping[directory_name].append(filename)
-            else:
-                tqdm.write(f"Cannot get exif from {filename}")
-        pbar.set_description(f"Processing {filename}")
+def get_time(path: Path) -> datetime | None:
+    if path.suffix.lower() not in {".mov", ".mp4"}:
+        with path.open("rb") as file:
+            tags = exifread.process_file(file, details=False, extract_thumbnail=False)
+        taken = parse_time(str(tags.get("EXIF DateTimeOriginal", "")))
+        if taken:
+            return taken
 
-    return directory_mapping
+    if EXIFTOOL:
+        result = subprocess.run(
+            [
+                EXIFTOOL,
+                "-s3",
+                "-EXIF:DateTimeOriginal",
+                "-Keys:CreationDate",
+                "-XMP:CreateDate",
+                path.absolute(),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        for value in result.stdout.splitlines():
+            if taken := parse_time(value):
+                return taken
+    return None
+
+
+def organize(root: Path) -> None:
+    if not EXIFTOOL:
+        tqdm.write("ExifTool not found. Using ExifRead only.")
+
+    files = [
+        path
+        for path in root.glob("**/*")
+        if path.is_file()
+        and not path.is_symlink()
+        and path.suffix
+        and path.resolve() != Path(__file__).resolve()
+        and not any(part.startswith(".") for part in path.relative_to(root).parts)
+    ]
+    for path in tqdm(files):
+        try:
+            taken = get_time(path)
+            if not taken:
+                tqdm.write(f"Skipping {path}: no valid date")
+                continue
+
+            directory = root / taken.strftime("%Y/%m%d") / path.suffix[1:]
+            if path.parent == directory:
+                continue
+            target = directory / path.name
+            if target.exists() or target.is_symlink():
+                tqdm.write(f"Skipping {path}: {target} already exists")
+                continue
+
+            directory.mkdir(parents=True, exist_ok=True)
+            shutil.move(path, directory)
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            tqdm.write(f"Skipping {path}: {error}")
 
 
 if __name__ == "__main__":
-    directory_mapping = build_directory_mapping()
-
-    tqdm.write("-" * 10)
-
-    pbar = tqdm(directory_mapping.items(), leave=False)
-    for directory_name, images in pbar:
-        directory = Path(directory_name)
-        directory.mkdir(parents=True, exist_ok=True)
-        pbar.set_description(f"Directory '{directory_name}' created")
-
-        for image in tqdm(images, leave=False):
-            pbar.set_description(f"Moving {image}")
-            shutil.move(image, directory)
+    organize(Path.cwd())
 ```
 
-再來只要輸入指令
+把腳本存成 `photo_organizer.py`，放在要整理的資料夾裡
+在那個資料夾執行下面的指令，腳本會連子資料夾裡的檔案一起搬
+如果目的地已經有同名檔案，就會跳過
 
 ```sh
 uv run --script photo_organizer.py
