@@ -383,3 +383,26 @@ hour-jungle-cafe:
   urls:
     - label: "Hour Jungle Café"
       href: "{filename}/posts/random-thoughts/2026/55-hour-jungle-cafe.md"
+
+# 臺灣 - 新北
+liberbox-coffee:
+  name: 自由溫室
+  lat: 25.004571
+  lon: 121.511447
+  address: 新北市永和區水源街21巷2號
+  country: 臺灣
+  city: 新北
+  district: 永和
+  category: 咖啡廳
+  hours: "11:00 ~ 00:00"
+  power: "✅ (沒有全覆蓋，但應該夠)"
+  wifi: "✅"
+  time_limit: "❌"
+  noise: "★★★☆☆"
+  work_score: "★★★☆☆"
+  min_spend: "一份餐點"
+  meal: "✅"
+  tags: []
+  urls:
+    - label: "自由溫室"
+      href: "{filename}/posts/random-thoughts/2026/liberbox-coffee.md"
