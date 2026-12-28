@@ -1,11 +1,10 @@
 Title: 孤獨一人的聖誕節
-Date: 2026-12-27 22:25 +0900
+Date: 2026-12-29 00:01 +0800
 Category: Random Thoughts
 Tags: Lifestyle, BlogBlog 同樂會, 娃： 小睦
 Slug: christmas-alone
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 這麼說來，其實我今年生日也是
 但這麼說也不是
