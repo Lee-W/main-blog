@@ -1,12 +1,11 @@
 Title: 自由溫室
-Date: 2026-12-27 22:25 +0900
+Date: 2026-12-28 08:16 +0800
 Category: Random Thoughts
 Tags: Coworking Space
 Slug: liberbox-coffee
 Cover: /images/post-images/2026/liberbox-coffee/spicy-shrimp-risotto.jpeg
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 因為臨時有些事得去永安市場一趟
 但工作還有進度要推，於是就在附近找了間適合工作的咖啡廳
