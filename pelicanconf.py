@@ -128,7 +128,7 @@ RANDOM_ARTICLE_BUTTON = True
 # Theme Setting
 THEME = attila.get_path()
 THEME_TEMPLATES_OVERRIDES = ["templates"]
-CSS_OVERRIDE = ("static/rights-notice.css",)
+CSS_OVERRIDE = ("static/rights-notice.css", "static/post-images.css")
 
 # i18n
 JINJA_ENVIRONMENT = {"extensions": ["jinja2.ext.i18n"]}
