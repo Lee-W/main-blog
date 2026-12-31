@@ -1,11 +1,10 @@
 Title: 2026 年度 AI 回顧
-Date: 2026-12-31 11:20 +0800
+Date: 2026-12-31 11:53 +0800
 Category: Random Thoughts
 Tags: Annual Review, AI
 Slug: 2026-annual-review
 Authors: Wei Lee
 Lang: zh-tw
-Status: draft
 
 因為晚點就要出門去參加台灣野外活動部△新年露營
 看來是無法好好自己寫完年度回顧
